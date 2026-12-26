@@ -1,6 +1,6 @@
 """Rebuild the local Lean modules from source and replay with leanchecker.
 
-Run inside the package with mathlib available, e.g. lake env python3 verify.py.
+Run inside the package with mathlib available, e.g. lake env python3 -I replay_lean.py.
 No files are fetched. The supplied package contains no compiled Lean modules.
 """
 import os

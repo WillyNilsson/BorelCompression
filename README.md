@@ -66,13 +66,17 @@ Lean 4.28.0 compiled all 30 modules. The bundled `leanchecker` replayed their de
 
 ## Reproduce
 
+The executable artifact is the Lean project at the repository root. Its default target is `Borel`. The [local replay script](replay_lean.py) is an optional additional check that requires a configured Lean and Lake environment. A standalone Python interpreter cannot run the proofs.
+
+For the Euclidean manuscript, inspect `BorelRepair.problem466_of_inputs` with its two hypotheses and `BorelRepair.traffic_orbit_unit` with its flow assumptions. For the local-field manuscript, inspect `Shear.inequality`, `Shear.gap` and `SmallCell.factor`. The [transcript](verification.txt) gives the full statements. These declarations cover specific parts of the two papers.
+
 Use the pinned toolchain in [lean-toolchain](lean-toolchain) and the [pinned mathlib revision](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365). With Lean via elan, Git, Python 3 and network access to the dependency repositories, run from the extracted directory.
 
 ~~~sh
 sha256sum -c SHA256SUMS
 MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4-master lake exe cache get
 lake build
-lake env python3 -I verify.py
+lake env python3 -I replay_lean.py
 ~~~
 
 The cache command uses mathlib's public cache host. The last command builds the local sources again in a temporary directory, treats warnings as errors, checks the axiom reports and runs `leanchecker --verbose Borel`. It exits on a failed check. The order of module replay can vary. The archive excludes binary build products. In this workspace the dependencies were staged from the pinned source archives and official compiled cache. [Lake's build](lake-build.txt) used local path overrides to these copies. The [separate rebuild](verification.txt) used the same dependencies and a clean copy of all project sources.
